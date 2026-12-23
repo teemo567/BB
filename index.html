@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claim Your $500 Barnes &amp; Noble Gift Card | PageTreat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(180deg, #eef2f6 0%, #f4f6f9 50%, #f8fafc 100%);
+      color: #131921;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      position: relative;
+    }
+    @keyframes ptSparkfall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.1; }
+    }
+    @keyframes ptCtaPulse {
+      0%, 100% { box-shadow: 0 4px 14px rgba(255, 194, 32, 0.38); }
+      50% { box-shadow: 0 4px 24px rgba(255, 194, 32, 0.65); }
+    }
+    .pt-spark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .pt-spark-item {
+      position: absolute;
+      top: -20px;
+      animation: ptSparkfall linear infinite;
+    }
+    .pt-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      position: relative;
+      z-index: 10;
+    }
+    .pt-col {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .pt-banner {
+      background: linear-gradient(90deg, #232F3E 0%, #37475A 50%, #232F3E 100%);
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .pt-banner p {
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .pt-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 22px 24px 16px;
+    }
+    .pt-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(35, 47, 62, 0.12);
+      box-shadow: 0 2px 6px rgba(35, 47, 62, 0.05);
+      padding: 5px 13px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #37475A;
+      margin-bottom: 12px;
+    }
+    .pt-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00b67a;
+      box-shadow: 0 0 0 3px rgba(0, 182, 122, 0.2);
+      flex-shrink: 0;
+    }
+    .pt-count {
+      display: inline-block;
+      color: #131921;
+      font-weight: 800;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .pt-count.bump {
+      opacity: 0.35;
+      transform: translateY(-2px);
+    }
+    .pt-brand {
+      font-size: clamp(1.6rem, 6vw, 2rem);
+      font-weight: 800;
+      color: #FF9900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .pt-hero h1 {
+      font-size: clamp(1.35rem, 5vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #131921;
+    }
+    .pt-hero p {
+      font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+      color: #6b7280;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .pt-hero p b { color: #131921; font-weight: 700; }
+    .pt-steps {
+      padding: 0 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pt-step-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(35, 47, 62, 0.08);
+      border: 1px solid rgba(35, 47, 62, 0.1);
+    }
+    .pt-step-card.has-tip { align-items: flex-start; }
+    .pt-badge {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #232F3E 0%, #37475A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 800;
+    }
+    .pt-step-body { flex: 1; }
+    .pt-step-card p {
+      font-size: clamp(0.88rem, 3.8vw, 1rem);
+      font-weight: 700;
+      color: #131921;
+    }
+    .pt-tip {
+      margin-top: 7px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #78350F;
+      line-height: 1.38;
+    }
+    .pt-tip strong { font-weight: 800; color: #451A03; }
+    .pt-cta-wrap { padding: 8px 20px; }
+    .pt-cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #ffc220 0%, #f5a623 100%);
+      color: #131921;
+      text-align: center;
+      font-size: clamp(1.02rem, 4.5vw, 1.2rem);
+      font-weight: 800;
+      padding: clamp(0.95rem, 3.5vw, 1.15rem);
+      border-radius: 9999px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      touch-action: manipulation;
+      animation: ptCtaPulse 2.5s ease-in-out infinite;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pt-cta-btn:hover { filter: brightness(1.03); transform: translateY(-1px); }
+    .pt-cta-btn:active { transform: scale(0.98); }
+    .pt-cta-sub {
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+    .pt-faq-wrap { padding: 16px 20px 24px; }
+    .pt-faq-wrap h2 {
+      font-size: clamp(1.05rem, 4.5vw, 1.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #131921;
+    }
+    .pt-faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .pt-faq-item {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(35, 47, 62, 0.08);
+      border: 1px solid rgba(35, 47, 62, 0.1);
+      overflow: hidden;
+    }
+    .pt-faq-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(0.84rem, 3.5vw, 0.92rem);
+      font-weight: 700;
+      color: #131921;
+      text-align: left;
+      touch-action: manipulation;
+    }
+    .pt-faq-body {
+      padding: 0 16px 14px;
+      font-size: 0.82rem;
+      color: #4b5563;
+      line-height: 1.5;
+      display: none;
+    }
+    .pt-faq-item.open .pt-faq-body { display: block; }
+    .pt-faq-arrow {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .pt-faq-item.open .pt-faq-arrow { transform: rotate(180deg); }
+    .pt-reviews-wrap { margin-top: auto; padding: 20px 20px 32px; }
+    .pt-tp-summary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .pt-tp-row { display: flex; gap: 3px; }
+    .pt-tp-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #00b67a;
+      width: 22px;
+      height: 22px;
+    }
+    .pt-tp-score { font-size: 0.82rem; color: #6b7280; }
+    .pt-tp-score b { color: #131921; }
+    .pt-tp-based {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: #9ca3af;
+    }
+    .pt-tp-based b { margin: 0 2px; color: #4b5563; }
+    .pt-tp-logo { font-weight: 800; color: #191c1f; font-size: 0.75rem; }
+    .pt-tp-logo span { color: #00b67a; }
+    .pt-review-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(35, 47, 62, 0.08);
+      border: 1px solid rgba(35, 47, 62, 0.1);
+    }
+    .pt-review-stars { display: flex; gap: 2px; margin-bottom: 8px; }
+    .pt-review-star-sm {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #00b67a;
+      width: 18px;
+      height: 18px;
+    }
+    .pt-review-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #131921;
+      margin-bottom: 4px;
+    }
+    .pt-review-text {
+      font-size: 0.82rem;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .pt-review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pt-review-author { font-size: 0.75rem; font-weight: 600; color: #131921; }
+    .pt-review-date { font-size: 0.72rem; color: #9ca3af; }
+    .pt-legal {
+      text-align: center;
+      font-size: 0.68rem;
+      color: #9ca3af;
+      margin-top: 14px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="pt-spark-layer" id="sparkLayer" aria-hidden="true"></div>
+
+  <div class="pt-shell">
+    <div class="pt-banner">
+      <p>12,400+ People Already Claimed</p>
+    </div>
+
+    <div class="pt-col">
+      <div class="pt-hero">
+        <div class="pt-status" aria-live="polite">
+          <span class="pt-dot"></span>
+          <span>
+            Status: Open &bull; <span class="pt-count" id="batchCount">8</span> rewards left in today's batch
+          </span>
+        </div>
+
+        <span class="pt-brand">Barnes &amp; Noble</span>
+        <h1>$500 Barnes &amp; Noble Gift Card</h1>
+        <p>
+          Spend it on <b>books, eBooks, gifts, vinyl, caf&eacute; treats</b> - anything you want
+        </p>
+      </div>
+
+      <div class="pt-steps">
+        <div class="pt-step-card">
+          <div class="pt-badge">1</div>
+          <div class="pt-step-body">
+            <p>Click "Claim Now"</p>
+          </div>
+        </div>
+
+        <div class="pt-step-card">
+          <div class="pt-badge">2</div>
+          <div class="pt-step-body">
+            <p>Enter your email and basic info</p>
+          </div>
+        </div>
+
+        <div class="pt-step-card has-tip">
+          <div class="pt-badge">3</div>
+          <div class="pt-step-body">
+            <p>Complete 4-5 sponsored deals</p>
+            <div class="pt-tip">
+              <strong>Tip:</strong> Free app downloads and 7-day trials count toward your deals.
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-step-card">
+          <div class="pt-badge">4</div>
+          <div class="pt-step-body">
+            <p>Enjoy your $500 gift card!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-cta-wrap">
+        <a href="https://blitzrewarded.com/o/154/912896" class="pt-cta-btn">
+          Claim Now
+        </a>
+        <p class="pt-cta-sub">
+          Completion of sponsored deals is required to claim your gift card.
+        </p>
+      </div>
+
+      <div class="pt-faq-wrap">
+        <h2>Frequently Asked Questions</h2>
+        <div class="pt-faq-list">
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>How long do the deals take?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">Most deals are quick sign-ups, app downloads, or free trials that only take a few minutes each to complete.</div>
+          </div>
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>What are deals?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">Deals are promotional offers from partner brands such as mobile games, streaming trials, subscriptions, and shopping offers.</div>
+          </div>
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>How many deals do I have to do?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">You will need to complete 4–5 qualifying sponsored deals on the partner portal to unlock the $500 reward tier.</div>
+          </div>
+          <div class="pt-faq-item">
+            <button type="button" class="pt-faq-btn" aria-expanded="false">
+              <span>When will I receive my gift card?</span>
+              <svg class="pt-faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-faq-body">Once your completed deals are verified and you submit your claim, your digital Barnes &amp; Noble gift card is sent directly to your email.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-reviews-wrap">
+        <div class="pt-tp-summary">
+          <div class="pt-tp-row">
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-tp-box"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:14px;height:14px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <span class="pt-tp-score"><b>Excellent</b> 4.7 out of 5</span>
+          <span class="pt-tp-based">
+            Based on <b>3,412 reviews</b>
+            <span class="pt-tp-logo"><span>&#9733;</span>Trustpilot</span>
+          </span>
+        </div>
+
+        <div class="pt-review-card">
+          <div class="pt-review-stars">
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <div class="pt-review-title">Got the kids' reading list sorted for the year</div>
+          <div class="pt-review-text">Did the deals during my lunch break and got the card the next day. Stocked up on hardcovers, activity kits, and gifts for my two kids. Saved hundreds honestly.</div>
+          <div class="pt-review-meta">
+            <span class="pt-review-author">Jessica M.</span>
+            <span class="pt-review-date">3 days ago</span>
+          </div>
+        </div>
+
+        <div class="pt-review-card">
+          <div class="pt-review-stars">
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <div class="pt-review-title">Found this on TikTok and had to try</div>
+          <div class="pt-review-text">Was skeptical but the deals were just sign ups and quick trials. Took maybe 15 minutes. Got the code that same evening and placed my Barnes &amp; Noble order right away.</div>
+          <div class="pt-review-meta">
+            <span class="pt-review-author">Brittany K.</span>
+            <span class="pt-review-date">5 days ago</span>
+          </div>
+        </div>
+
+        <div class="pt-review-card">
+          <div class="pt-review-stars">
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="pt-review-star-sm"><svg viewBox="0 0 24 24" style="fill:#FFFFFF;width:11px;height:11px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          </div>
+          <div class="pt-review-title">Stocked up on books, vinyl, and gifts</div>
+          <div class="pt-review-text">Used the card on my online cart and still had enough left over for weekend bookstore trips. The whole process was super simple and the card came through fast.</div>
+          <div class="pt-review-meta">
+            <span class="pt-review-author">Danielle W.</span>
+            <span class="pt-review-date">1 week ago</span>
+          </div>
+        </div>
+
+        <p class="pt-legal">
+          Independent promotional page. Not affiliated with or endorsed by Barnes &amp; Noble. U.S. residents 18+ only.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SPARKS = [
+      { left: "7%", duration: "16.3s", delay: "2.1s", size: 18 },
+      { left: "15%", duration: "19.1s", delay: "6.4s", size: 14 },
+      { left: "24%", duration: "15.2s", delay: "1.4s", size: 12 },
+      { left: "33%", duration: "17.8s", delay: "8.0s", size: 19 },
+      { left: "41%", duration: "21.0s", delay: "4.3s", size: 11 },
+      { left: "49%", duration: "24.5s", delay: "9.7s", size: 15 },
+      { left: "58%", duration: "18.7s", delay: "3.8s", size: 13 },
+      { left: "66%", duration: "20.3s", delay: "11.2s", size: 17 },
+      { left: "75%", duration: "16.9s", delay: "5.1s", size: 12 },
+      { left: "83%", duration: "18.2s", delay: "7.9s", size: 18 },
+      { left: "91%", duration: "22.1s", delay: "1.8s", size: 14 },
+      { left: "12%", duration: "25.4s", delay: "10.5s", size: 10 },
+      { left: "37%", duration: "19.8s", delay: "3.2s", size: 16 },
+      { left: "62%", duration: "23.0s", delay: "8.9s", size: 11 },
+      { left: "88%", duration: "17.4s", delay: "4.7s", size: 15 }
+    ];
+    const sparkLayer = document.getElementById("sparkLayer");
+    SPARKS.forEach(s => {
+      const span = document.createElement("span");
+      span.className = "pt-spark-item";
+      span.style.left = s.left;
+      span.style.animationDuration = s.duration;
+      span.style.animationDelay = s.delay;
+      span.innerHTML = `<svg width="${s.size}" height="${s.size}" viewBox="0 0 36 36"><path fill="rgba(255, 153, 0, 0.18)" d="M18 0l2.8 13.4L36 13.2l-12.2 5.4L27 36l-9-9.8L9 36l3.2-17.4L0 13.2l15.2.2z"/></svg>`;
+      sparkLayer.appendChild(span);
+    });
+
+    const storageKey = "pt_bn500_batch_left";
+    const countEl = document.getElementById("batchCount");
+    let current = 8;
+    try {
+      const saved = sessionStorage.getItem(storageKey);
+      if (saved && !isNaN(parseInt(saved, 10))) {
+        current = parseInt(saved, 10);
+      } else {
+        current = Math.floor(Math.random() * 6) + 6;
+        sessionStorage.setItem(storageKey, String(current));
+      }
+    } catch {
+      current = Math.floor(Math.random() * 6) + 6;
+    }
+    countEl.textContent = current;
+
+    function scheduleTick() {
+      const delay = Math.floor(Math.random() * 14000) + 14000;
+      setTimeout(() => {
+        if (current > 2) {
+          current -= 1;
+          try { sessionStorage.setItem(storageKey, String(current)); } catch {}
+          countEl.classList.add("bump");
+          setTimeout(() => {
+            countEl.textContent = current;
+            countEl.classList.remove("bump");
+          }, 220);
+          scheduleTick();
+        }
+      }, delay);
+    }
+    scheduleTick();
+
+    document.querySelectorAll(".pt-faq-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".pt-faq-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".pt-faq-item").forEach(i => {
+          i.classList.remove("open");
+          i.querySelector(".pt-faq-btn").setAttribute("aria-expanded", "false");
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
